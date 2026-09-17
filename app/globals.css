@@ -1,5 +1,5 @@
-/* Azonix Font CDN */
-@import url('https://fonts.cdnfonts.com/css/azonix');
+/*  Font CDN */
+@import url('https://fonts.cdnfonts.com/css/');
 
 @import "tailwindcss";
 
@@ -29,6 +29,115 @@ html {
 body {
   background: #000;
   color: #fff;
-  font-family: 'Azonix', sans-serif;
+  font-family: '', sans-serif;
   font-size: 16px;
+}
+
+/* Toolkit carousel responsive adjustments */
+@media (max-width: 1150px) {
+  .toolkit-prev {
+    left: -20px;
+  }
+  
+  .toolkit-next {
+    right: -20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .toolkit-prev, .toolkit-next {
+    width: 43px;
+    height: 43px;
+    font-size: 23px;
+  }
+  
+  .toolkit-prev {
+    left: 5px;
+  }
+  
+  .toolkit-next {
+    right: 5px;
+  }
+}
+
+/* Experience section responsive adjustments */
+@media (max-width: 1050px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .experience-content {
+    padding: 40px 40px 30px 60px;
+  }
+  
+  .experience-image {
+    min-height: 450px;
+  }
+  
+  .experience-image img {
+    min-height: 450px;
+    max-height: 550px;
+  }
+}
+
+@media (max-width: 600px) {
+  #experience {
+    padding: 55px 18px;
+  }
+  
+  #experience h2 {
+    font-size: 36px;
+  }
+  
+  .experience-grid {
+    border-radius: 18px;
+  }
+  
+  .experience-content {
+    padding: 30px 22px 30px 38px;
+  }
+  
+  .experience-content::before {
+    left: 18px;
+    top: 28px;
+    bottom: 28px;
+    width: 4px;
+  }
+  
+  .experience-heading {
+    gap: 12px;
+  }
+  
+  .experience-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  .experience-heading h3 {
+    font-size: 24px;
+  }
+  
+  .experience-content p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  
+  .experience-block h4 {
+    font-size: 18px;
+  }
+  
+  .project-item p {
+    font-size: 13px;
+  }
+  
+  .experience-image {
+    min-height: 330px;
+  }
+  
+  .experience-image img {
+    min-height: 330px;
+    height: 330px;
+    object-fit: cover;
+  }
 }
