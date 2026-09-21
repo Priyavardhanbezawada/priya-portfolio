@@ -36,27 +36,43 @@ body {
 /* Toolkit carousel responsive adjustments */
 @media (max-width: 1150px) {
   .toolkit-prev {
-    left: -20px;
+    left: -15px;
   }
   
   .toolkit-next {
-    right: -20px;
+    right: -15px;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .toolkit-prev, .toolkit-next {
-    width: 43px;
-    height: 43px;
-    font-size: 23px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
   }
   
   .toolkit-prev {
-    left: 5px;
+    left: 0px;
   }
   
   .toolkit-next {
-    right: 5px;
+    right: 0px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolkit-prev, .toolkit-next {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  .toolkit-prev {
+    left: -5px;
+  }
+  
+  .toolkit-next {
+    right: -5px;
   }
 }
 

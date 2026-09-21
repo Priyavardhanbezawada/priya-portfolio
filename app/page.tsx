@@ -158,13 +158,19 @@ export default function Portfolio() {
   ];
 
   const moveProjects = (direction: number) => {
-    const visibleCards = !isMounted ? 3 : window.innerWidth <= 700 ? 1 : window.innerWidth <= 1100 ? 2 : 3;
+    const visibleCards = !isMounted || typeof window === 'undefined' ? 3 : window.innerWidth <= 480 ? 1 : window.innerWidth <= 768 ? 1 : window.innerWidth <= 1100 ? 2 : 3;
     const maxIndex = projects.length - visibleCards;
     
     setProjectIndex(prev => {
       const newIndex = prev + direction;
       return Math.max(0, Math.min(newIndex, maxIndex));
     });
+  };
+
+  const getProjectGap = () => {
+    if (!isMounted || typeof window === 'undefined') return 12;
+    if (window.innerWidth <= 768) return 8;
+    return 12;
   };
 
   const goToProject = (index: number) => {
@@ -194,8 +200,10 @@ export default function Portfolio() {
   // Handle window resize to update card width
   useEffect(() => {
     const updateCardWidth = () => {
-      if (!isMounted) return;
-      if (window.innerWidth <= 700) {
+      if (!isMounted || typeof window === 'undefined') return;
+      if (window.innerWidth <= 480) {
+        setCardWidth(300);
+      } else if (window.innerWidth <= 768) {
         setCardWidth(320);
       } else if (window.innerWidth <= 1100) {
         setCardWidth(370);
@@ -261,10 +269,17 @@ export default function Portfolio() {
   ];
 
   const getToolkitVisible = () => {
-    if (!isMounted) return 4;
-    if (window.innerWidth <= 700) return 1;
+    if (!isMounted || typeof window === 'undefined') return 4;
+    if (window.innerWidth <= 480) return 1;
+    if (window.innerWidth <= 768) return 1;
     if (window.innerWidth <= 1150) return 2;
     return 4;
+  };
+
+  const getToolkitGap = () => {
+    if (!isMounted || typeof window === 'undefined') return 28;
+    if (window.innerWidth <= 768) return 16;
+    return 28;
   };
 
   const getToolkitMax = () => {
@@ -307,8 +322,10 @@ export default function Portfolio() {
   // Handle window resize to update toolkit card width
   useEffect(() => {
     const updateToolkitCardWidth = () => {
-      if (!isMounted) return;
-      if (window.innerWidth <= 700) {
+      if (!isMounted || typeof window === 'undefined') return;
+      if (window.innerWidth <= 480) {
+        setToolkitCardWidth(300);
+      } else if (window.innerWidth <= 768) {
         setToolkitCardWidth(320);
       } else if (window.innerWidth <= 1150) {
         setToolkitCardWidth(370);
@@ -391,14 +408,14 @@ export default function Portfolio() {
       </nav>
 
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="flex flex-col md:flex-row items-center gap-12">
+      <section className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
+        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
           {/* Text Content - Left Side */}
-          <div className="text-center md:text-left flex-1">
-            <p className="text-2xl md:text-3xl text-gray-300 mb-2">
+          <div className="text-center md:text-left flex-1 order-2 md:order-1">
+            <p className="text-xl md:text-2xl lg:text-3xl text-gray-300 mb-2">
               {personalInfo.greeting}
             </p>
-            <h1 className="text-5xl md:text-7xl font-bold mb-4">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4">
               <span className="text-white">BEZAWADA</span>
               <br />
               <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 bg-clip-text text-transparent">
@@ -406,20 +423,20 @@ export default function Portfolio() {
               </span>
             </h1>
 
-            <p className="text-gray-300 text-lg max-w-3xl mb-6">
+            <p className="text-gray-300 text-base md:text-lg max-w-3xl mb-4 md:mb-6">
               {personalInfo.role}
             </p>
 
-            <p className="text-gray-400 text-base max-w-2xl mb-8">
+            <p className="text-gray-400 text-sm md:text-base max-w-2xl mb-6 md:mb-8">
               {personalInfo.description}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mb-8">
+            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center md:justify-start mb-6 md:mb-8">
               <a
                 href={personalInfo.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-3 bg-white text-black rounded-xl flex items-center gap-2 hover:bg-gray-200 transition-colors duration-200 transform hover:scale-105 justify-center"
+                className="px-5 py-2.5 md:px-6 md:py-3 bg-white text-black rounded-xl flex items-center gap-2 hover:bg-gray-200 transition-colors duration-200 transform hover:scale-105 justify-center text-sm md:text-base"
               >
                 <FaDownload />
                 View Resume
@@ -428,7 +445,7 @@ export default function Portfolio() {
               <a
                 href={personalInfo.resume}
                 download="priya_vardhan_resume.pdf"
-                className="px-6 py-3 border border-white rounded-xl flex items-center gap-2 hover:bg-white hover:text-black transition-colors duration-200 transform hover:scale-105 justify-center"
+                className="px-5 py-2.5 md:px-6 md:py-3 border border-white rounded-xl flex items-center gap-2 hover:bg-white hover:text-black transition-colors duration-200 transform hover:scale-105 justify-center text-sm md:text-base"
               >
                 <FaDownload />
                 Download Resume
@@ -436,7 +453,7 @@ export default function Portfolio() {
 
               <a
                 href="#projects"
-                className="px-6 py-3 border border-white rounded-xl flex items-center gap-2 hover:bg-white hover:text-black transition-colors duration-200 transform hover:scale-105 justify-center"
+                className="px-5 py-2.5 md:px-6 md:py-3 border border-white rounded-xl flex items-center gap-2 hover:bg-white hover:text-black transition-colors duration-200 transform hover:scale-105 justify-center text-sm md:text-base"
               >
                 <FaProject />
                 Projects
@@ -444,12 +461,12 @@ export default function Portfolio() {
             </div>
 
             {/* Social Media Icons */}
-            <div className="flex gap-4 justify-center md:justify-start mb-8">
+            <div className="flex gap-3 md:gap-4 justify-center md:justify-start mb-6 md:mb-8">
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="text-2xl text-gray-400 hover:text-blue-500 transition-colors"
+                className="text-xl md:text-2xl text-gray-400 hover:text-blue-500 transition-colors"
               >
                 <FaLinkedin />
               </a>
@@ -457,13 +474,13 @@ export default function Portfolio() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="text-2xl text-gray-400 hover:text-white transition-colors"
+                className="text-xl md:text-2xl text-gray-400 hover:text-white transition-colors"
               >
                 <FaGithub />
               </a>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="text-2xl text-gray-400 hover:text-purple-400 transition-colors"
+                className="text-xl md:text-2xl text-gray-400 hover:text-purple-400 transition-colors"
               >
                 <FaEnvelope />
               </a>
@@ -471,20 +488,20 @@ export default function Portfolio() {
                 href={`https://wa.me/${personalInfo.phone.replace('+', '')}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-2xl text-gray-400 hover:text-green-500 transition-colors"
+                className="text-xl md:text-2xl text-gray-400 hover:text-green-500 transition-colors"
               >
                 <FaPhoneAlt />
               </a>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
               {personalInfo.stats.map((stat, index) => (
                 <div key={index} className="text-center md:text-left">
-                  <div className="text-2xl md:text-3xl font-bold text-purple-400">
+                  <div className="text-xl md:text-2xl lg:text-3xl font-bold text-purple-400">
                     {stat.value}
                   </div>
-                  <div className="text-sm text-gray-400">
+                  <div className="text-xs md:text-sm text-gray-400">
                     {stat.label}
                   </div>
                 </div>
@@ -493,8 +510,8 @@ export default function Portfolio() {
           </div>
 
           {/* Profile Image - Right Side */}
-          <div className="flex-shrink-0 relative">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full p-1 bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 shadow-2xl shadow-purple-500/40 hover:shadow-purple-500/60 transition-all duration-300 transform hover:scale-105">
+          <div className="flex-shrink-0 relative order-1 md:order-2">
+            <div className="relative w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-96 rounded-full p-1 bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 shadow-2xl shadow-purple-500/40 hover:shadow-purple-500/60 transition-all duration-300 transform hover:scale-105">
               <div className="w-full h-full rounded-full overflow-hidden bg-black">
                 <img
                   src={personalInfo.profileImage}
@@ -508,8 +525,8 @@ export default function Portfolio() {
             </div>
 
             {/* "Small Steps Big Progress" Text */}
-            <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-purple-600/30 backdrop-blur-sm px-5 py-2 rounded-full border border-purple-500/50 shadow-lg">
-              <p className="text-sm font-bold text-purple-200 whitespace-nowrap tracking-wide">
+            <div className="absolute -bottom-4 md:-bottom-6 left-1/2 transform -translate-x-1/2 bg-purple-600/30 backdrop-blur-sm px-4 py-1.5 md:px-5 md:py-2 rounded-full border border-purple-500/50 shadow-lg">
+              <p className="text-xs md:text-sm font-bold text-purple-200 whitespace-nowrap tracking-wide">
                 priya vardhan
               </p>
             </div>
@@ -522,71 +539,71 @@ export default function Portfolio() {
       <PersonalProfile />
 
       {/* Education */}
-      <section id="education" className="relative overflow-hidden bg-[#0a0f1a] px-4 py-20 sm:px-6 lg:px-10">
+      <section id="education" className="relative overflow-hidden bg-[#0a0f1a] px-4 py-12 md:py-16 lg:py-20 sm:px-6 lg:px-10">
         
         {/* Background Effects */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/10 blur-[120px]" />
-        <div className="pointer-events-none absolute right-10 bottom-10 h-64 w-64 rounded-full bg-blue-500/8 blur-[100px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 md:h-96 w-64 md:w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/10 blur-[100px] md:blur-[120px]" />
+        <div className="pointer-events-none absolute right-5 md:right-10 bottom-5 md:bottom-10 h-48 md:h-64 w-48 md:w-64 rounded-full bg-blue-500/8 blur-[80px] md:blur-[100px]" />
 
         <div className="relative mx-auto max-w-[1400px]">
 
           {/* Header */}
-          <div className="mb-12 text-center">
-            <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-3">
+          <div className="mb-8 md:mb-12 text-center">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-3">
               <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
                 Education
               </span>
             </h2>
-            <p className="text-xl text-purple-300 font-semibold tracking-widest uppercase">
+            <p className="text-base md:text-xl text-purple-300 font-semibold tracking-widest uppercase">
               Building a Better Tomorrow
             </p>
           </div>
 
           {/* Main Content */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-center">
 
             {/* Left: Books & Graduation Cap */}
-            <div className="flex flex-col items-center justify-center space-y-4">
+            <div className="flex flex-col items-center justify-center space-y-3 md:space-y-4 order-2 lg:order-1">
               {/* Graduation Cap */}
-              <div className="text-6xl md:text-7xl">🎓</div>
+              <div className="text-5xl md:text-6xl lg:text-7xl">🎓</div>
               
               {/* Books Stack */}
               <div className="flex flex-col gap-1">
-                <div className="w-32 bg-gradient-to-r from-purple-600 to-purple-800 rounded-md px-3 py-2 text-sm text-white font-bold text-center shadow-lg transform -rotate-2">
+                <div className="w-28 md:w-32 bg-gradient-to-r from-purple-600 to-purple-800 rounded-md px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm text-white font-bold text-center shadow-lg transform -rotate-2">
                   AI
                 </div>
-                <div className="w-32 bg-gradient-to-r from-blue-600 to-blue-800 rounded-md px-3 py-2 text-sm text-white font-bold text-center shadow-lg transform rotate-1 ml-2">
+                <div className="w-28 md:w-32 bg-gradient-to-r from-blue-600 to-blue-800 rounded-md px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm text-white font-bold text-center shadow-lg transform rotate-1 ml-2">
                   DATA SCIENCE
                 </div>
-                <div className="w-32 bg-gradient-to-r from-pink-600 to-pink-800 rounded-md px-3 py-2 text-sm text-white font-bold text-center shadow-lg transform -rotate-1 ml-1">
+                <div className="w-28 md:w-32 bg-gradient-to-r from-pink-600 to-pink-800 rounded-md px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm text-white font-bold text-center shadow-lg transform -rotate-1 ml-1">
                   INNOVATION
                 </div>
               </div>
             </div>
 
             {/* Center: Education Card */}
-            <div className="relative">
-              <div className="bg-gray-900/60 backdrop-blur-md rounded-3xl border-2 border-purple-500/50 p-8 shadow-2xl shadow-purple-500/20">
+            <div className="relative order-1 lg:order-2">
+              <div className="bg-gray-900/60 backdrop-blur-md rounded-2xl md:rounded-3xl border-2 border-purple-500/50 p-4 md:p-6 lg:p-8 shadow-2xl shadow-purple-500/20">
                 
                 {/* Inner Glow */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-500/10 to-blue-500/10 pointer-events-none" />
+                <div className="absolute inset-0 rounded-2xl md:rounded-3xl bg-gradient-to-br from-purple-500/10 to-blue-500/10 pointer-events-none" />
 
                 <div className="relative z-10">
                   {/* Degree */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-purple-500/20 border border-purple-500/40">
-                      <FaGraduationCap className="text-2xl text-purple-400" />
+                  <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
+                    <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-purple-500/20 border border-purple-500/40 flex-shrink-0">
+                      <FaGraduationCap className="text-xl md:text-2xl text-purple-400" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-white">
+                      <h3 className="text-base md:text-xl font-bold text-white">
                         B.Tech in Artificial Intelligence & Data Science
                       </h3>
                     </div>
                   </div>
 
                   {/* Institution */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-500/40">
+                  <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
+                    <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-500/40 flex-shrink-0">
                       <FaGlobe className="text-xl text-blue-400" />
                     </div>
                     <div>
@@ -597,20 +614,20 @@ export default function Portfolio() {
                   </div>
 
                   {/* Years */}
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full bg-pink-500/20 border border-pink-500/40">
-                      <span className="text-xl text-pink-400">📅</span>
+                  <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6">
+                    <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-pink-500/20 border border-pink-500/40 flex-shrink-0">
+                      <span className="text-lg md:text-xl text-pink-400">📅</span>
                     </div>
                     <div>
-                      <p className="text-lg font-semibold text-pink-300">
-                        2023 - 2027
+                      <p className="text-base md:text-lg font-semibold text-pink-300">
+                        2024 - 2028
                       </p>
                     </div>
                   </div>
 
                   {/* Description */}
-                  <div className="bg-gray-800/50 rounded-xl p-4 border border-gray-700/50">
-                    <p className="text-gray-300 leading-relaxed">
+                  <div className="bg-gray-800/50 rounded-xl p-3 md:p-4 border border-gray-700/50">
+                    <p className="text-sm md:text-base text-gray-300 leading-relaxed">
                       I am currently pursuing a Bachelor of Technology in Artificial Intelligence and Data Science. Building a strong foundation in AI, data analytics, and innovative technologies to solve real-world problems.
                     </p>
                   </div>
@@ -619,32 +636,32 @@ export default function Portfolio() {
             </div>
 
             {/* Right: Circuit Head & Keywords */}
-            <div className="flex flex-col items-center justify-center space-y-6">
+            <div className="flex flex-col items-center justify-center space-y-4 md:space-y-6 order-3 lg:order-3">
               {/* Circuit Head */}
               <div className="relative">
-                <div className="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-gradient-to-r from-purple-500 to-blue-500 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm">
-                  <div className="text-6xl md:text-7xl">🧠</div>
+                <div className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full border-4 border-gradient-to-r from-purple-500 to-blue-500 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm">
+                  <div className="text-5xl md:text-6xl lg:text-7xl">🧠</div>
                 </div>
                 {/* Circuit Lines */}
-                <div className="absolute -top-2 -right-2 w-8 h-8 border-2 border-purple-400 rounded-full bg-purple-500/20" />
-                <div className="absolute -bottom-2 -left-2 w-6 h-6 border-2 border-blue-400 rounded-full bg-blue-500/20" />
-                <div className="absolute top-1/2 -right-4 w-4 h-4 border-2 border-pink-400 rounded-full bg-pink-500/20" />
+                <div className="absolute -top-2 -right-2 w-6 h-6 md:w-8 md:h-8 border-2 border-purple-400 rounded-full bg-purple-500/20" />
+                <div className="absolute -bottom-2 -left-2 w-4 h-4 md:w-6 md:h-6 border-2 border-blue-400 rounded-full bg-blue-500/20" />
+                <div className="absolute top-1/2 -right-3 md:-right-4 w-3 h-3 md:w-4 md:h-4 border-2 border-pink-400 rounded-full bg-pink-500/20" />
               </div>
 
               {/* Keywords */}
-              <div className="space-y-2 text-center">
-                <div className="text-2xl font-bold text-purple-400 tracking-wider">LEARN</div>
-                <div className="text-2xl font-bold text-blue-400 tracking-wider">BUILD</div>
-                <div className="text-2xl font-bold text-pink-400 tracking-wider">GROW</div>
-                <div className="text-2xl font-bold text-cyan-400 tracking-wider">CREATE</div>
+              <div className="space-y-1 md:space-y-2 text-center">
+                <div className="text-lg md:text-xl lg:text-2xl font-bold text-purple-400 tracking-wider">LEARN</div>
+                <div className="text-lg md:text-xl lg:text-2xl font-bold text-blue-400 tracking-wider">BUILD</div>
+                <div className="text-lg md:text-xl lg:text-2xl font-bold text-pink-400 tracking-wider">GROW</div>
+                <div className="text-lg md:text-xl lg:text-2xl font-bold text-cyan-400 tracking-wider">CREATE</div>
               </div>
             </div>
 
           </div>
 
           {/* Footer */}
-          <div className="mt-12 text-center">
-            <p className="text-lg text-purple-300 font-semibold tracking-widest uppercase">
+          <div className="mt-8 md:mt-12 text-center">
+            <p className="text-sm md:text-lg text-purple-300 font-semibold tracking-widest uppercase">
               Knowledge Today | Innovation Tomorrow
             </p>
           </div>
@@ -656,7 +673,7 @@ export default function Portfolio() {
       <ExperienceHighlights />
 
       {/* Leadership */}
-      <section id="leadership" className="relative min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-hidden py-20">
+      <section id="leadership" className="relative min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-hidden py-12 md:py-20">
         
         {/* Background Effects */}
         <div className="absolute inset-0 pointer-events-none">
@@ -669,151 +686,151 @@ export default function Portfolio() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-[150px]" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6">
+        <div className="relative max-w-7xl mx-auto px-4 md:px-6">
           
           {/* Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-4">
+          <div className="text-center mb-8 md:mb-16">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-white mb-4">
               Leadership
             </h2>
-            <p className="text-xl text-purple-300 font-semibold tracking-widest uppercase">
+            <p className="text-base md:text-lg lg:text-xl text-purple-300 font-semibold tracking-widest uppercase">
               PEOPLE · INITIATIVES · IMPACT
             </p>
           </div>
 
           {/* Main Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
             
             {/* Left Sidebar */}
-            <div className="lg:col-span-3 flex flex-col items-center lg:items-start space-y-8">
+            <div className="lg:col-span-3 flex flex-col items-center lg:items-start space-y-6 md:space-y-8 order-2 lg:order-1">
               <div className="text-center lg:text-left">
-                <p className="text-2xl font-bold text-purple-400 tracking-wider mb-2">
+                <p className="text-xl md:text-2xl font-bold text-purple-400 tracking-wider mb-2">
                   Lead
                 </p>
-                <p className="text-2xl font-bold text-blue-400 tracking-wider mb-2">
+                <p className="text-xl md:text-2xl font-bold text-blue-400 tracking-wider mb-2">
                   Build
                 </p>
-                <p className="text-2xl font-bold text-pink-400 tracking-wider mb-2">
+                <p className="text-xl md:text-2xl font-bold text-pink-400 tracking-wider mb-2">
                   Empower
                 </p>
-                <p className="text-2xl font-bold text-cyan-400 tracking-wider">
+                <p className="text-xl md:text-2xl font-bold text-cyan-400 tracking-wider">
                   Together
                 </p>
               </div>
               
-              <div className="text-center lg:text-left mt-8">
-                <p className="text-lg font-semibold text-purple-300 tracking-widest uppercase">
+              <div className="text-center lg:text-left mt-6 md:mt-8">
+                <p className="text-sm md:text-lg font-semibold text-purple-300 tracking-widest uppercase">
                   LEARN
                 </p>
-                <p className="text-lg font-semibold text-blue-300 tracking-widest uppercase">
+                <p className="text-sm md:text-lg font-semibold text-blue-300 tracking-widest uppercase">
                   BUILD
                 </p>
-                <p className="text-lg font-semibold text-pink-300 tracking-widest uppercase">
+                <p className="text-sm md:text-lg font-semibold text-pink-300 tracking-widest uppercase">
                   LEAD
                 </p>
-                <p className="text-lg font-semibold text-cyan-300 tracking-widest uppercase">
+                <p className="text-sm md:text-lg font-semibold text-cyan-300 tracking-widest uppercase">
                   CREATE IMPACT
                 </p>
               </div>
             </div>
 
             {/* Center Card */}
-            <div className="lg:col-span-6">
-              <div className="relative bg-gray-900/80 backdrop-blur-xl rounded-3xl border-2 border-purple-500/50 p-8 shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-500">
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              <div className="relative bg-gray-900/80 backdrop-blur-xl rounded-2xl md:rounded-3xl border-2 border-purple-500/50 p-4 md:p-6 lg:p-8 shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-500">
                 
                 {/* Glowing border effect */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20 pointer-events-none" />
-                <div className="absolute inset-0 rounded-3xl border border-purple-400/30 pointer-events-none" />
+                <div className="absolute inset-0 rounded-2xl md:rounded-3xl bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20 pointer-events-none" />
+                <div className="absolute inset-0 rounded-2xl md:rounded-3xl border border-purple-400/30 pointer-events-none" />
                 
                 <div className="relative z-10">
                   {/* Header */}
-                  <div className="flex items-start justify-between mb-6">
-                    <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 flex items-center justify-center rounded-full bg-purple-500/20 border-2 border-purple-400">
-                        <FaUsers className="text-3xl text-purple-400" />
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 md:mb-6 gap-4">
+                    <div className="flex items-center gap-3 md:gap-4">
+                      <div className="w-12 h-12 md:w-16 md:h-16 flex items-center justify-center rounded-full bg-purple-500/20 border-2 border-purple-400 flex-shrink-0">
+                        <FaUsers className="text-2xl md:text-3xl text-purple-400" />
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold text-white mb-1">
+                        <h3 className="text-lg md:text-xl lg:text-2xl font-bold text-white mb-1">
                           AWS Student Builder Campus Leader
                         </h3>
-                        <p className="text-purple-300 font-semibold">
+                        <p className="text-sm md:text-base text-purple-300 font-semibold">
                           2026 · AWS Builder Center
                         </p>
                       </div>
                     </div>
                     
                     {/* AWS Logo placeholder */}
-                    <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded-lg flex items-center justify-center">
-                      <span className="text-white font-bold text-sm">AWS</span>
+                    <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <span className="text-white font-bold text-xs md:text-sm">AWS</span>
                     </div>
                   </div>
 
                   {/* Tags */}
-                  <div className="flex gap-3 mb-6">
-                    <span className="px-4 py-2 bg-gray-800/80 border border-purple-400/50 rounded-full text-sm font-semibold text-white">
+                  <div className="flex flex-wrap gap-2 md:gap-3 mb-4 md:mb-6">
+                    <span className="px-3 py-1.5 md:px-4 md:py-2 bg-gray-800/80 border border-purple-400/50 rounded-full text-xs md:text-sm font-semibold text-white">
                       STUDENT LEADER
                     </span>
-                    <span className="px-4 py-2 bg-gray-800/80 border border-blue-400/50 rounded-full text-sm font-semibold text-white">
+                    <span className="px-3 py-1.5 md:px-4 md:py-2 bg-gray-800/80 border border-blue-400/50 rounded-full text-xs md:text-sm font-semibold text-white">
                       COMMUNITY BUILDER
                     </span>
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-300 leading-relaxed mb-6">
+                  <p className="text-sm md:text-base text-gray-300 leading-relaxed mb-4 md:mb-6">
                     Leading student engagement for the AWS Builder Center on campus — driving promotional design and community outreach for AWS events, creating decks and graphics for announcements, and managing community logistics to keep the builder community informed and active.
                   </p>
 
                   {/* Key Responsibilities */}
-                  <div className="space-y-4 mb-6">
-                    <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-pink-500/20 border border-pink-400/50 flex-shrink-0">
-                        <FaPalette className="text-xl text-pink-400" />
+                  <div className="space-y-3 md:space-y-4 mb-4 md:mb-6">
+                    <div className="flex items-start gap-2 md:gap-3">
+                      <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg bg-pink-500/20 border border-pink-400/50 flex-shrink-0">
+                        <FaPalette className="text-lg md:text-xl text-pink-400" />
                       </div>
-                      <p className="text-gray-300 leading-relaxed">
+                      <p className="text-sm md:text-base text-gray-300 leading-relaxed">
                         End-to-end design work — posters, banners, and event graphics reformatted for social platforms
                       </p>
                     </div>
                     
-                    <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-blue-500/20 border border-blue-400/50 flex-shrink-0">
-                        <FaFileAlt className="text-xl text-blue-400" />
+                    <div className="flex items-start gap-2 md:gap-3">
+                      <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg bg-blue-500/20 border border-blue-400/50 flex-shrink-0">
+                        <FaFileAlt className="text-lg md:text-xl text-blue-400" />
                       </div>
-                      <p className="text-gray-300 leading-relaxed">
+                      <p className="text-sm md:text-base text-gray-300 leading-relaxed">
                         Built and shipped multiple PowerPoint decks for AWS Builder Center announcements
                       </p>
                     </div>
                     
-                    <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-purple-500/20 border border-purple-400/50 flex-shrink-0">
-                        <FaUsers className="text-xl text-purple-400" />
+                    <div className="flex items-start gap-2 md:gap-3">
+                      <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg bg-purple-500/20 border border-purple-400/50 flex-shrink-0">
+                        <FaUsers className="text-lg md:text-xl text-purple-400" />
                       </div>
-                      <p className="text-gray-300 leading-relaxed">
+                      <p className="text-sm md:text-base text-gray-300 leading-relaxed">
                         Managed community data — cleaning and structuring builder alias records for onboarding
                       </p>
                     </div>
                   </div>
 
                   {/* Action Icons */}
-                  <div className="flex justify-around pt-6 border-t border-gray-700/50">
+                  <div className="flex justify-around pt-4 md:pt-6 border-t border-gray-700/50">
                     <div className="text-center">
-                      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-500/20 border border-cyan-400/50 mb-2 mx-auto">
-                        <FaRocket className="text-xl text-cyan-400" />
+                      <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-cyan-500/20 border border-cyan-400/50 mb-1 md:mb-2 mx-auto">
+                        <FaRocket className="text-lg md:text-xl text-cyan-400" />
                       </div>
-                      <p className="text-sm font-semibold text-cyan-300">INITIATE</p>
+                      <p className="text-xs md:text-sm font-semibold text-cyan-300">INITIATE</p>
                     </div>
                     
                     <div className="text-center">
-                      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-purple-500/20 border border-purple-400/50 mb-2 mx-auto">
-                        <FaUsers className="text-xl text-purple-400" />
+                      <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-purple-500/20 border border-purple-400/50 mb-1 md:mb-2 mx-auto">
+                        <FaUsers className="text-lg md:text-xl text-purple-400" />
                       </div>
-                      <p className="text-sm font-semibold text-purple-300">COLLABORATE</p>
+                      <p className="text-xs md:text-sm font-semibold text-purple-300">COLLABORATE</p>
                     </div>
                     
                     <div className="text-center">
-                      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-400/50 mb-2 mx-auto">
-                        <FaChartLine className="text-xl text-blue-400" />
+                      <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-blue-500/20 border border-blue-400/50 mb-1 md:mb-2 mx-auto">
+                        <FaChartLine className="text-lg md:text-xl text-blue-400" />
                       </div>
-                      <p className="text-sm font-semibold text-blue-300">DRIVE IMPACT</p>
+                      <p className="text-xs md:text-sm font-semibold text-blue-300">DRIVE IMPACT</p>
                     </div>
                   </div>
                 </div>
@@ -821,34 +838,34 @@ export default function Portfolio() {
             </div>
 
             {/* Right Sidebar */}
-            <div className="lg:col-span-3 flex flex-col items-center lg:items-end space-y-8">
+            <div className="lg:col-span-3 flex flex-col items-center lg:items-end space-y-6 md:space-y-8 order-3 lg:order-3">
               <div className="text-center lg:text-right">
-                <p className="text-2xl font-bold text-purple-400 tracking-wider mb-2">
+                <p className="text-xl md:text-2xl font-bold text-purple-400 tracking-wider mb-2">
                   STUDENTS
                 </p>
-                <p className="text-2xl font-bold text-blue-400 tracking-wider mb-2">
+                <p className="text-xl md:text-2xl font-bold text-blue-400 tracking-wider mb-2">
                   IDEAS
                 </p>
-                <p className="text-2xl font-bold text-pink-400 tracking-wider mb-2">
+                <p className="text-xl md:text-2xl font-bold text-pink-400 tracking-wider mb-2">
                   COMMUNITY
                 </p>
-                <p className="text-2xl font-bold text-cyan-400 tracking-wider">
+                <p className="text-xl md:text-2xl font-bold text-cyan-400 tracking-wider">
                   A BRIGHTER TOMORROW
                 </p>
               </div>
               
               {/* Books Stack */}
-              <div className="flex flex-col gap-1 mt-8">
-                <div className="w-36 bg-gradient-to-r from-purple-600 to-purple-800 rounded-md px-4 py-3 text-sm text-white font-bold text-center shadow-lg transform -rotate-2 border border-purple-400/30">
+              <div className="flex flex-col gap-1 mt-6 md:mt-8">
+                <div className="w-28 md:w-36 bg-gradient-to-r from-purple-600 to-purple-800 rounded-md px-3 md:px-4 py-2 md:py-3 text-xs md:text-sm text-white font-bold text-center shadow-lg transform -rotate-2 border border-purple-400/30">
                   COMMUNITY
                 </div>
-                <div className="w-36 bg-gradient-to-r from-blue-600 to-blue-800 rounded-md px-4 py-3 text-sm text-white font-bold text-center shadow-lg transform rotate-1 ml-2 border border-blue-400/30">
+                <div className="w-28 md:w-36 bg-gradient-to-r from-blue-600 to-blue-800 rounded-md px-3 md:px-4 py-2 md:py-3 text-xs md:text-sm text-white font-bold text-center shadow-lg transform rotate-1 ml-2 border border-blue-400/30">
                   INNOVATION
                 </div>
-                <div className="w-36 bg-gradient-to-r from-pink-600 to-pink-800 rounded-md px-4 py-3 text-sm text-white font-bold text-center shadow-lg transform -rotate-1 ml-1 border border-pink-400/30">
+                <div className="w-28 md:w-36 bg-gradient-to-r from-pink-600 to-pink-800 rounded-md px-3 md:px-4 py-2 md:py-3 text-xs md:text-sm text-white font-bold text-center shadow-lg transform -rotate-1 ml-1 border border-pink-400/30">
                   LEADERSHIP
                 </div>
-                <div className="w-36 bg-gradient-to-r from-cyan-600 to-cyan-800 rounded-md px-4 py-3 text-sm text-white font-bold text-center shadow-lg transform rotate-2 ml-3 border border-cyan-400/30">
+                <div className="w-28 md:w-36 bg-gradient-to-r from-cyan-600 to-cyan-800 rounded-md px-3 md:px-4 py-2 md:py-3 text-xs md:text-sm text-white font-bold text-center shadow-lg transform rotate-2 ml-3 border border-cyan-400/30">
                   OPPORTUNITY
                 </div>
               </div>
@@ -857,8 +874,8 @@ export default function Portfolio() {
           </div>
 
           {/* Footer Quote */}
-          <div className="mt-16 text-center">
-            <p className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+          <div className="mt-8 md:mt-16 text-center">
+            <p className="text-lg md:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent px-4">
               "GREATER THINGS HAPPEN WHEN STUDENTS BUILD TOGETHER"
             </p>
           </div>
@@ -867,14 +884,14 @@ export default function Portfolio() {
       </section>
 
       {/* Skills */}
-      <section id="skills" className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-4xl font-bold text-center mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-          <FaLayerGroup className="inline mr-3" /> Technical Toolkit
+      <section id="skills" className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-3 md:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+          <FaLayerGroup className="inline mr-2 md:mr-3" /> Technical Toolkit
         </h2>
 
-        <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 mx-auto mb-8"></div>
+        <div className="w-16 md:w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 mx-auto mb-6 md:mb-8"></div>
 
-        <p className="text-center text-gray-300 text-lg mb-12">
+        <p className="text-center text-gray-300 text-sm md:text-base lg:text-lg mb-8 md:mb-12">
           Technologies and Tools I Use to Bring Ideas to Life
         </p>
 
@@ -883,14 +900,14 @@ export default function Portfolio() {
           {/* Navigation Buttons */}
           <button
             onClick={() => moveToolkit(-1)}
-            className="toolkit-prev absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-black border border-purple-600 text-white w-14 h-14 rounded-full hover:shadow-[0_0_22px_#665cff] hover:scale-110 transition-all duration-300 flex items-center justify-center text-2xl"
+            className="toolkit-prev absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-black border border-purple-600 text-white w-10 h-10 md:w-14 md:h-14 rounded-full hover:shadow-[0_0_22px_#665cff] hover:scale-110 transition-all duration-300 flex items-center justify-center text-lg md:text-2xl"
             aria-label="Previous toolkit"
           >
             <FaArrowLeft />
           </button>
           <button
             onClick={() => moveToolkit(1)}
-            className="toolkit-next absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-black border border-purple-600 text-white w-14 h-14 rounded-full hover:shadow-[0_0_22px_#665cff] hover:scale-110 transition-all duration-300 flex items-center justify-center text-2xl"
+            className="toolkit-next absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-black border border-purple-600 text-white w-10 h-10 md:w-14 md:h-14 rounded-full hover:shadow-[0_0_22px_#665cff] hover:scale-110 transition-all duration-300 flex items-center justify-center text-lg md:text-2xl"
             aria-label="Next toolkit"
           >
             <FaArrowRight />
@@ -903,26 +920,26 @@ export default function Portfolio() {
             onTouchEnd={handleToolkitTouchEnd}
           >
             <div 
-              className="flex transition-transform duration-500 ease-in-out gap-7"
-              style={{ transform: `translateX(-${toolkitIndex * (toolkitCardWidth + 28)}px)` }}
+              className="flex transition-transform duration-500 ease-in-out gap-4 md:gap-7"
+              style={{ transform: `translateX(-${toolkitIndex * (toolkitCardWidth + getToolkitGap())}px)` }}
             >
               {toolkitData.map((toolkit, index) => (
                 <div
                   key={index}
-                  className={`flex-shrink-0 p-7 bg-[#070c15] border border-[#263449] rounded-2xl transition-all duration-400 ${index === toolkitIndex + 1 ? 'border-purple-500 shadow-[0_0_20px_rgba(168,85,247,0.45),0_15px_35px_rgba(168,85,247,0.15)]' : ''}`}
-                  style={{ width: `${toolkitCardWidth}px`, minHeight: '305px' }}
+                  className={`flex-shrink-0 p-4 md:p-5 lg:p-7 bg-[#070c15] border border-[#263449] rounded-2xl transition-all duration-400 ${index === toolkitIndex + 1 ? 'border-purple-500 shadow-[0_0_20px_rgba(168,85,247,0.45),0_15px_35px_rgba(168,85,247,0.15)]' : ''}`}
+                  style={{ width: `${toolkitCardWidth}px`, minHeight: '280px md:min-h-305px' }}
                 >
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className={`text-3xl ${toolkit.titleColor}`}>
+                  <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
+                    <span className={`text-2xl md:text-3xl ${toolkit.titleColor}`}>
                       {toolkit.icon}
                     </span>
-                    <h3 className={`text-2xl leading-snug ${toolkit.titleColor}`}>
+                    <h3 className={`text-lg md:text-xl lg:text-2xl leading-snug ${toolkit.titleColor}`}>
                       {toolkit.title}
                     </h3>
                   </div>
                   <ul className="space-y-1">
                     {toolkit.skills.map((skill, skillIndex) => (
-                      <li key={skillIndex} className="text-lg text-[#dce2ec] leading-relaxed pl-3 relative">
+                      <li key={skillIndex} className="text-sm md:text-base lg:text-lg text-[#dce2ec] leading-relaxed pl-3 relative">
                         <span className="absolute left-0 text-[#dce2ec]">•</span>
                         {skill}
                       </li>
@@ -934,42 +951,42 @@ export default function Portfolio() {
           </div>
 
           {/* Dots Navigation */}
-          <div className="flex justify-center mt-6 gap-3">
+          <div className="flex justify-center mt-4 md:mt-6 gap-2 md:gap-3">
             {isMounted && Array.from({ length: getToolkitMax() + 1 }).map((_, index) => (
               <button
                 key={index}
                 onClick={() => goToToolkit(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${index === toolkitIndex ? 'bg-purple-500 shadow-[0_0_12px_#a855f7] scale-125' : 'bg-[#606776]'}`}
+                className={`w-2.5 h-2.5 md:w-3 md:h-3 rounded-full transition-all duration-300 ${index === toolkitIndex ? 'bg-purple-500 shadow-[0_0_12px_#a855f7] scale-125' : 'bg-[#606776]'}`}
                 aria-label={`Go to toolkit ${index + 1}`}
               />
             ))}
           </div>
 
           {/* Swipe Hint */}
-          <div className="w-fit mx-auto mt-5 px-6 py-2 border border-[#25334c] rounded-full text-[#aeb8ca] text-sm">
+          <div className="w-fit mx-auto mt-3 md:mt-5 px-4 md:px-6 py-1.5 md:py-2 border border-[#25334c] rounded-full text-[#aeb8ca] text-xs md:text-sm">
             👆 Swipe or use arrows to explore
           </div>
         </div>
       </section>
 
       {/* Projects */}
-      <section id="projects" className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
-          <FaProjectDiagram className="inline mr-3" /> Projects
+      <section id="projects" className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-12 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+          <FaProjectDiagram className="inline mr-2 md:mr-3" /> Projects
         </h2>
 
         <div className="relative">
           {/* Navigation Buttons */}
           <button
             onClick={() => moveProjects(-1)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-purple-600 hover:bg-purple-700 text-white p-3 rounded-full transition-colors duration-200 hidden md:block"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-purple-600 hover:bg-purple-700 text-white p-2 md:p-3 rounded-full transition-colors duration-200 block"
             aria-label="Previous project"
           >
             <FaArrowLeft />
           </button>
           <button
             onClick={() => moveProjects(1)}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-purple-600 hover:bg-purple-700 text-white p-3 rounded-full transition-colors duration-200 hidden md:block"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-purple-600 hover:bg-purple-700 text-white p-2 md:p-3 rounded-full transition-colors duration-200 block"
             aria-label="Next project"
           >
             <FaArrowRight />
@@ -984,19 +1001,19 @@ export default function Portfolio() {
             <div 
               id="projectsTrack"
               className="flex transition-transform duration-300 ease-in-out"
-              style={{ transform: `translateX(-${projectIndex * (cardWidth + 12)}px)` }}
+              style={{ transform: `translateX(-${projectIndex * (cardWidth + getProjectGap())}px)` }}
             >
               {projects.map((project, index) => (
                 <div
                   key={project.title}
-                  className={`project-card flex-shrink-0 p-6 bg-gray-900 rounded-2xl border border-gray-800 hover:border-purple-500 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-500/20 mx-3 ${index === projectIndex + 1 ? 'active' : ''}`}
+                  className={`project-card flex-shrink-0 p-4 md:p-6 bg-gray-900 rounded-2xl border border-gray-800 hover:border-purple-500 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-500/20 mx-2 md:mx-3 ${index === projectIndex + 1 ? 'active' : ''}`}
                   style={{ width: `${cardWidth}px` }}
                 >
-                  <div className="text-4xl mb-4">{project.icon}</div>
-                  <h3 className="text-xl font-bold mb-3">
+                  <div className="text-3xl md:text-4xl mb-3 md:mb-4">{project.icon}</div>
+                  <h3 className="text-lg md:text-xl font-bold mb-2 md:mb-3">
                     {project.title}
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="text-sm md:text-base text-gray-400">
                     {project.description}
                   </p>
                 </div>
@@ -1005,12 +1022,12 @@ export default function Portfolio() {
           </div>
 
           {/* Dots Navigation */}
-          <div className="flex justify-center mt-8 gap-2">
+          <div className="flex justify-center mt-6 md:mt-8 gap-2">
             {isMounted && projects.map((_, index) => (
               <button
                 key={index}
                 onClick={() => goToProject(index)}
-                className={`project-dot w-3 h-3 rounded-full transition-colors duration-200 ${index === projectIndex ? 'bg-purple-500 active' : 'bg-gray-600'}`}
+                className={`project-dot w-2.5 h-2.5 md:w-3 md:h-3 rounded-full transition-colors duration-200 ${index === projectIndex ? 'bg-purple-500 active' : 'bg-gray-600'}`}
                 aria-label={`Go to project ${index + 1}`}
               />
             ))}
@@ -1019,31 +1036,31 @@ export default function Portfolio() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="max-w-5xl mx-auto px-6 py-20">
-        <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-pink-400 to-orange-400 bg-clip-text text-transparent">
-          <FaEnvelope className="inline mr-3" /> LET'S COLLABORATE
+      <section id="contact" className="max-w-5xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-12 bg-gradient-to-r from-pink-400 to-orange-400 bg-clip-text text-transparent">
+          <FaEnvelope className="inline mr-2 md:mr-3" /> LET'S COLLABORATE
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
           {/* Contact Info Box */}
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
-            <h3 className="text-2xl font-bold mb-6 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <div className="rounded-2xl md:rounded-3xl border border-white/10 bg-white/5 p-5 md:p-6 lg:p-8 backdrop-blur-md">
+            <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               <FaBriefcase className="inline mr-2" /> DIRECT CONTACT
             </h3>
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-4 md:gap-6">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center gap-3 text-lg hover:text-purple-400 transition-colors duration-200"
+                className="flex items-center gap-2 md:gap-3 text-sm md:text-base lg:text-lg hover:text-purple-400 transition-colors duration-200"
               >
-                <FaEnvelope className="text-2xl" />
+                <FaEnvelope className="text-xl md:text-2xl" />
                 {personalInfo.email}
               </a>
 
               <a
                 href={`tel:${personalInfo.phone}`}
-                className="flex items-center gap-3 text-lg hover:text-purple-400 transition-colors duration-200"
+                className="flex items-center gap-2 md:gap-3 text-sm md:text-base lg:text-lg hover:text-purple-400 transition-colors duration-200"
               >
-                <FaPhoneAlt className="text-2xl" />
+                <FaPhoneAlt className="text-xl md:text-2xl" />
                 {personalInfo.phone}
               </a>
 
@@ -1051,9 +1068,9 @@ export default function Portfolio() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-lg hover:text-purple-400 transition-colors duration-200"
+                className="flex items-center gap-2 md:gap-3 text-sm md:text-base lg:text-lg hover:text-purple-400 transition-colors duration-200"
               >
-                <FaGithub className="text-2xl" />
+                <FaGithub className="text-xl md:text-2xl" />
                 GitHub
               </a>
 
@@ -1061,9 +1078,9 @@ export default function Portfolio() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-lg hover:text-purple-400 transition-colors duration-200"
+                className="flex items-center gap-2 md:gap-3 text-sm md:text-base lg:text-lg hover:text-purple-400 transition-colors duration-200"
               >
-                <FaLinkedin className="text-2xl" />
+                <FaLinkedin className="text-xl md:text-2xl" />
                 LinkedIn
               </a>
 
@@ -1071,21 +1088,21 @@ export default function Portfolio() {
                 href={personalInfo.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-lg hover:text-purple-400 transition-colors duration-200"
+                className="flex items-center gap-2 md:gap-3 text-sm md:text-base lg:text-lg hover:text-purple-400 transition-colors duration-200"
               >
-                <FaInstagram className="text-2xl" />
+                <FaInstagram className="text-xl md:text-2xl" />
                 Instagram
               </a>
             </div>
           </div>
 
           {/* Contact Form Box */}
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
-            <h3 className="text-2xl font-bold mb-6 text-center bg-gradient-to-r from-pink-400 to-orange-400 bg-clip-text text-transparent">
+          <div className="rounded-2xl md:rounded-3xl border border-white/10 bg-white/5 p-5 md:p-6 lg:p-8 backdrop-blur-md">
+            <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-center bg-gradient-to-r from-pink-400 to-orange-400 bg-clip-text text-transparent">
               Send Me a Message
             </h3>
             <form
-              className="space-y-5"
+              className="space-y-4 md:space-y-5"
               onSubmit={sendEmail}
             >
               <input
@@ -1095,7 +1112,7 @@ export default function Portfolio() {
                 onChange={handleInputChange}
                 placeholder="Your Name"
                 required
-                className="w-full p-4 rounded-2xl bg-black/30 border border-white/10 outline-none focus:border-white/30 text-white placeholder-gray-400"
+                className="w-full p-3 md:p-4 rounded-2xl bg-black/30 border border-white/10 outline-none focus:border-white/30 text-white placeholder-gray-400 text-sm md:text-base"
               />
               <input
                 type="email"
@@ -1104,20 +1121,20 @@ export default function Portfolio() {
                 onChange={handleInputChange}
                 placeholder="Your Email"
                 required
-                className="w-full p-4 rounded-2xl bg-black/30 border border-white/10 outline-none focus:border-white/30 text-white placeholder-gray-400"
+                className="w-full p-3 md:p-4 rounded-2xl bg-black/30 border border-white/10 outline-none focus:border-white/30 text-white placeholder-gray-400 text-sm md:text-base"
               />
               <textarea
                 name="message"
                 value={formData.message}
                 onChange={handleInputChange}
-                rows={6}
+                rows={isMounted && window.innerWidth <= 768 ? 5 : 6}
                 placeholder="Your Message"
                 required
-                className="w-full p-4 rounded-2xl bg-black/30 border border-white/10 outline-none focus:border-white/30 text-white placeholder-gray-400 resize-none"
+                className="w-full p-3 md:p-4 rounded-2xl bg-black/30 border border-white/10 outline-none focus:border-white/30 text-white placeholder-gray-400 resize-none text-sm md:text-base"
               />
 
               {formStatus && (
-                <div className={`p-3 rounded-xl text-sm font-medium ${
+                <div className={`p-2.5 md:p-3 rounded-xl text-xs md:text-sm font-medium ${
                   formStatus.includes('successfully')
                     ? 'bg-green-500/20 text-green-300 border border-green-500/30'
                     : 'bg-red-500/20 text-red-300 border border-red-500/30'
@@ -1128,7 +1145,7 @@ export default function Portfolio() {
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-2xl font-semibold transition duration-300 bg-white text-black hover:scale-[1.01]"
+                className="w-full py-3 md:py-4 rounded-2xl font-semibold transition duration-300 bg-white text-black hover:scale-[1.01] text-sm md:text-base"
               >
                 Send Message
               </button>
@@ -1138,9 +1155,9 @@ export default function Portfolio() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gray-800 py-8 text-center text-gray-400">
-        <p>© 2026 Bezawada Priyavardhan | Artificial Intelligence & Data Science Student</p>
-        <p className="text-sm mt-2 text-gray-500">
+      <footer className="border-t border-gray-800 py-6 md:py-8 text-center text-gray-400">
+        <p className="text-sm md:text-base">© 2026 Bezawada Priyavardhan | Artificial Intelligence & Data Science Student</p>
+        <p className="text-xs md:text-sm mt-2 text-gray-500">
           Built with Next.js, React, and Tailwind CSS
         </p>
       </footer>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   BrainCircuit,
   BarChart3,
@@ -65,8 +65,14 @@ const technologies = [
 ];
 
 export default function ExperienceHighlights() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
-    <section className="relative overflow-hidden bg-[#020d1c] px-4 py-16 sm:px-6 lg:px-10">
+    <section className="relative overflow-hidden bg-[#020d1c] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
       
       {/* Background Glow */}
       <div className="pointer-events-none absolute left-1/2 top-20 h-full w-full -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[140px]" />
@@ -74,37 +80,37 @@ export default function ExperienceHighlights() {
       <div className="relative mx-auto max-w-[1450px]">
 
         {/* Heading */}
-        <div className="mb-10 text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">
+        <div className="mb-8 md:mb-10 text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
             Experience{" "}
             <span className="text-cyan-400">Highlights</span>
           </h2>
 
-          <div className="mx-auto mt-3 h-1 w-28 rounded-full bg-cyan-400 shadow-[0_0_15px_#00d9ff]" />
+          <div className="mx-auto mt-3 h-1 w-20 md:w-28 rounded-full bg-cyan-400 shadow-[0_0_15px_#00d9ff]" />
         </div>
 
         {/* Main Card */}
-        <div className="relative overflow-hidden rounded-[28px] border border-cyan-500/70 bg-[#031225]/95 shadow-[0_0_35px_rgba(0,200,255,0.15)]">
+        <div className="relative overflow-hidden rounded-[20px] md:rounded-[28px] border border-cyan-500/70 bg-[#031225]/95 shadow-[0_0_35px_rgba(0,200,255,0.15)]">
 
           {/* Inner Border */}
-          <div className="absolute inset-[1px] rounded-[27px] border border-cyan-400/10 pointer-events-none" />
+          <div className="absolute inset-[1px] rounded-[19px] md:rounded-[27px] border border-cyan-400/10 pointer-events-none" />
 
-          <div className="grid min-h-[520px] grid-cols-1 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid min-h-[400px] md:min-h-[520px] grid-cols-1 lg:grid-cols-[1.15fr_0.85fr]">
 
             {/* ================= LEFT CONTENT ================= */}
-            <div className="relative px-7 py-9 md:px-12">
+            <div className="relative px-5 py-6 md:px-7 md:py-9 lg:px-12 lg:py-9">
 
               {/* Vertical Cyan Line */}
-              <div className="absolute left-5 top-8 bottom-8 w-1 rounded-full bg-cyan-400 shadow-[0_0_12px_#00d9ff] md:left-8" />
+              <div className="absolute left-4 top-6 bottom-6 w-1 rounded-full bg-cyan-400 shadow-[0_0_12px_#00d9ff] md:left-5 md:top-8 md:bottom-8 lg:left-8" />
 
-              <div className="pl-6 md:pl-7">
+              <div className="pl-5 md:pl-6 lg:pl-7">
 
                 {/* Role */}
-                <h3 className="mb-2 text-3xl font-bold text-white">
+                <h3 className="mb-2 text-2xl md:text-3xl font-bold text-white">
                   AI Developer
                 </h3>
 
-                <p className="max-w-3xl text-sm leading-6 text-slate-300 md:text-base">
+                <p className="max-w-3xl text-xs md:text-sm lg:text-base leading-5 md:leading-6 text-slate-300">
                   Although I am currently a third-year B.Tech student and do
                   not have full-time industry experience yet, I have gained
                   significant practical experience through academic projects,
@@ -115,19 +121,19 @@ export default function ExperienceHighlights() {
                 </p>
 
                 {/* Key Projects */}
-                <div className="mt-7">
+                <div className="mt-5 md:mt-7">
                   <SectionTitle
-                    icon={<Laptop size={22} />}
+                    icon={<Laptop size={18} />}
                     title="Key Projects"
                   />
 
-                  <div className="mt-3 space-y-2.5">
+                  <div className="mt-2 md:mt-3 space-y-2 md:space-y-2.5">
                     {projects.map((project, index) => (
                       <div
                         key={index}
-                        className="flex gap-3 text-sm leading-5 text-slate-300 md:text-[15px]"
+                        className="flex gap-2 md:gap-3 text-xs md:text-sm lg:text-[15px] leading-4 md:leading-5 text-slate-300"
                       >
-                        <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-sky-300 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
+                        <span className="mt-1.5 md:mt-2 h-2 w-2 md:h-2.5 md:w-2.5 shrink-0 rounded-full bg-sky-300 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
 
                         <p>
                           <strong className="font-bold text-white">
@@ -141,26 +147,26 @@ export default function ExperienceHighlights() {
                 </div>
 
                 {/* Certifications */}
-                <div className="mt-7">
+                <div className="mt-5 md:mt-7">
                   <SectionTitle
-                    icon={<BadgeCheck size={22} />}
+                    icon={<BadgeCheck size={18} />}
                     title="Certifications"
                   />
 
-                  <p className="mt-3 text-sm leading-6 text-slate-300 md:text-[15px]">
+                  <p className="mt-2 md:mt-3 text-xs md:text-sm lg:text-[15px] leading-5 md:leading-6 text-slate-300">
                     Completed multiple certifications in AI, Machine Learning,
                     Python, SQL, Data Analysis, and Full-Stack Development.
                   </p>
                 </div>
 
                 {/* Skills */}
-                <div className="mt-7">
+                <div className="mt-5 md:mt-7">
                   <SectionTitle
-                    icon={<BarChart3 size={22} />}
+                    icon={<BarChart3 size={18} />}
                     title="Skills & Growth"
                   />
 
-                  <p className="mt-3 text-sm leading-6 text-slate-300 md:text-[15px]">
+                  <p className="mt-2 md:mt-3 text-xs md:text-sm lg:text-[15px] leading-5 md:leading-6 text-slate-300">
                     Through these experiences, I have gained hands-on
                     experience in Python, machine learning, database
                     management, web development, API integration, and system
@@ -175,13 +181,13 @@ export default function ExperienceHighlights() {
             </div>
 
             {/* ================= RIGHT CONTENT ================= */}
-            <div className="relative flex min-h-[500px] items-center justify-center overflow-hidden px-5 py-10">
+            <div className="relative flex min-h-[300px] md:min-h-[500px] items-center justify-center overflow-hidden px-4 py-6 md:px-5 md:py-10">
 
               {/* Background glow */}
-              <div className="absolute right-10 top-20 h-72 w-72 rounded-full bg-blue-500/10 blur-[100px]" />
+              <div className="absolute right-5 md:right-10 top-10 md:top-20 h-48 md:h-72 w-48 md:w-72 rounded-full bg-blue-500/10 blur-[80px] md:blur-[100px]" />
 
               {/* Technology Cards */}
-              <div className="absolute inset-0">
+              <div className="absolute inset-0 hidden md:block">
 
                 {/* AI */}
                 <TechCard
@@ -221,7 +227,7 @@ export default function ExperienceHighlights() {
               </div>
 
               {/* ================= AI CHARACTER ================= */}
-              <div className="relative z-10 mt-24 flex items-center justify-center">
+              <div className="relative z-10 mt-12 md:mt-24 flex items-center justify-center">
                 <div className="relative">
                   {/* Glowing effect behind AI character */}
                   <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/20 to-purple-500/20 rounded-full blur-3xl" />
@@ -229,7 +235,7 @@ export default function ExperienceHighlights() {
                   {/* AI Character SVG */}
                   <svg 
                     viewBox="0 0 200 200" 
-                    className="w-48 h-48 md:w-64 md:h-64 relative z-10"
+                    className="w-32 h-32 md:w-48 md:h-48 lg:w-64 lg:h-64 relative z-10"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
@@ -272,22 +278,22 @@ export default function ExperienceHighlights() {
               </div>
 
               {/* Bottom Books */}
-              <div className="absolute bottom-5 left-[4%] hidden md:block">
+              <div className="absolute bottom-3 md:bottom-5 left-[4%] hidden md:block">
                 <div className="space-y-1 text-center">
 
-                  <div className="w-36 rotate-[-2deg] rounded-md bg-[#24374e] px-3 py-2 text-sm font-semibold text-slate-200 shadow-lg">
+                  <div className="w-28 md:w-36 rotate-[-2deg] rounded-md bg-[#24374e] px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm font-semibold text-slate-200 shadow-lg">
                     Ideas
                   </div>
 
-                  <div className="ml-1 w-36 rotate-[1deg] rounded-md bg-[#30435b] px-3 py-2 text-sm font-semibold text-slate-200 shadow-lg">
+                  <div className="ml-1 w-28 md:w-36 rotate-[1deg] rounded-md bg-[#30435b] px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm font-semibold text-slate-200 shadow-lg">
                     Code
                   </div>
 
-                  <div className="ml-2 w-36 rotate-[-1deg] rounded-md bg-[#354c61] px-3 py-2 text-sm font-semibold text-emerald-300 shadow-lg">
+                  <div className="ml-2 w-28 md:w-36 rotate-[-1deg] rounded-md bg-[#354c61] px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm font-semibold text-emerald-300 shadow-lg">
                     Projects
                   </div>
 
-                  <div className="ml-1 w-36 rotate-[1deg] rounded-md bg-[#725332] px-3 py-2 text-sm font-semibold text-orange-300 shadow-lg">
+                  <div className="ml-1 w-28 md:w-36 rotate-[1deg] rounded-md bg-[#725332] px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm font-semibold text-orange-300 shadow-lg">
                     Success
                   </div>
 
@@ -309,10 +315,12 @@ export default function ExperienceHighlights() {
 
 function SectionTitle({ icon, title }: { icon: React.ReactNode; title: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="text-cyan-400">{icon}</span>
+    <div className="flex items-center gap-2 md:gap-3">
+      <span className="text-cyan-400 w-5 h-5 md:w-6 md:h-6 flex items-center justify-center">
+        {icon}
+      </span>
 
-      <h4 className="text-xl font-bold text-cyan-400">
+      <h4 className="text-lg md:text-xl font-bold text-cyan-400">
         {title}
       </h4>
     </div>
@@ -329,17 +337,17 @@ function TechCard({ item, className }: { item: typeof technologies[0]; className
 
   return (
     <div
-      className={`absolute w-[115px] rounded-2xl border border-cyan-400/80 bg-[#04172b]/95 px-2 py-3 text-center shadow-[0_0_18px_rgba(0,200,255,0.18)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-cyan-300 hover:shadow-[0_0_28px_rgba(0,220,255,0.35)] md:w-[125px] ${className}`}
+      className={`absolute w-[100px] md:w-[115px] lg:w-[125px] rounded-2xl border border-cyan-400/80 bg-[#04172b]/95 px-2 py-2 md:py-3 text-center shadow-[0_0_18px_rgba(0,200,255,0.18)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-cyan-300 hover:shadow-[0_0_28px_rgba(0,220,255,0.35)] ${className}`}
     >
       <div className="flex justify-center text-cyan-300">
-        <Icon size={43} strokeWidth={1.6} />
+        <Icon size={35} strokeWidth={1.6} className="w-8 h-8 md:w-11 md:h-11" />
       </div>
 
-      <p className="mt-2 text-xs font-bold text-white">
+      <p className="mt-1 md:mt-2 text-[10px] md:text-xs font-bold text-white">
         {item.title}
       </p>
 
-      <p className="mt-1 text-[9px] leading-3 text-slate-400">
+      <p className="mt-0.5 md:mt-1 text-[8px] md:text-[9px] leading-2 md:leading-3 text-slate-400">
         {item.subtitle}
       </p>
     </div>
